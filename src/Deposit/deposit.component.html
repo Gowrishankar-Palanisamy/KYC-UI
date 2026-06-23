@@ -1,0 +1,209 @@
+<div class="deposit-container">
+  <div class="deposit-card">
+    <button class="btn-back" (click)="navigateBack()">← Back to Home</button>
+    
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Interest Details</span>
+      </div>
+      <div class="step-line" [class.active]="currentStep > 1"></div>
+      <div class="step" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Payment Method</span>
+      </div>
+      <div class="step-line" [class.active]="currentStep > 2"></div>
+      <div class="step" [class.active]="currentStep === 3">
+        <div class="step-circle">3</div>
+        <span class="step-label">Confirmation</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Interest Details -->
+    <div *ngIf="currentStep === 1" class="step-content">
+      <h1 class="title">Monthly Interest Payment</h1>
+      <p class="subtitle">Review your current month interest details</p>
+
+      <div class="interest-summary">
+        <div class="summary-row">
+          <span class="label">Payment Month</span>
+          <span class="value">{{currentMonth()}}</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Principal Amount</span>
+          <span class="value">₹{{principalAmount() | number}}</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Interest Rate</span>
+          <span class="value">{{interestRate()}}% per month</span>
+        </div>
+        <div class="summary-row highlight">
+          <span class="label">Interest Due</span>
+          <span class="value amount">₹{{interestDue() | number}}</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Due Date</span>
+          <span class="value due-date">{{dueDate()}}</span>
+        </div>
+      </div>
+
+      <div class="total-section">
+        <div class="total-label">Total Amount to Pay</div>
+        <div class="total-amount">₹{{totalAmount() | number}}</div>
+      </div>
+
+      <button class="btn btn-primary" (click)="nextStep()">
+        Proceed to Payment
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Step 2: Payment Method Selection -->
+    <div *ngIf="currentStep === 2" class="step-content">
+      <h1 class="title">Select Payment Method</h1>
+      <p class="subtitle">Choose how you want to pay ₹{{totalAmount() | number}}</p>
+
+      <div class="payment-methods">
+        <div class="payment-option" 
+             *ngFor="let method of paymentMethods"
+             [class.selected]="selectedPaymentMethod === method.id"
+             (click)="selectPaymentMethod(method.id)">
+          <div class="option-icon" [ngClass]="method.icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <!-- UPI -->
+              <ng-container *ngIf="method.icon === 'upi'">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="M2 10h20"/>
+              </ng-container>
+              <!-- Card -->
+              <ng-container *ngIf="method.icon === 'card'">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+              </ng-container>
+              <!-- Bank -->
+              <ng-container *ngIf="method.icon === 'bank'">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </ng-container>
+            </svg>
+          </div>
+          <div class="option-details">
+            <h3>{{method.name}}</h3>
+            <p *ngIf="method.id === 'upi'">Pay using Google Pay, PhonePe, Paytm or any UPI app</p>
+            <p *ngIf="method.id === 'card'">Pay using Visa, Mastercard, Rupay or other cards</p>
+            <p *ngIf="method.id === 'netbanking'">Pay directly from your bank account</p>
+          </div>
+          <div class="option-check">
+            <svg *ngIf="selectedPaymentMethod === method.id" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage()" class="alert alert-error">
+        {{errorMessage()}}
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-secondary" (click)="previousStep()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Back
+        </button>
+        <button class="btn btn-primary" (click)="nextStep()" [disabled]="!selectedPaymentMethod">
+          Continue
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3: Confirmation -->
+    <div *ngIf="currentStep === 3" class="step-content">
+      <div class="success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12l2 2 4-4"/>
+        </svg>
+      </div>
+      
+      <h1 class="title">Payment Processing</h1>
+      <p class="subtitle">Redirecting to {{getPaymentMethodName()}} payment gateway...</p>
+
+      <div class="confirmation-summary">
+        <div class="summary-item">
+          <span class="label">Amount</span>
+          <span class="value">₹{{totalAmount() | number}}</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Payment Method</span>
+          <span class="value">{{getPaymentMethodName()}}</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Transaction ID</span>
+          <span class="value">{{transactionId}}</span>
+        </div>
+      </div>
+
+      <div class="alert alert-success" *ngIf="successMessage()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12l2 2 4-4"/>
+        </svg>
+        {{successMessage()}}
+      </div>
+
+      <div *ngIf="successMessage()" class="confirmation-summary">
+        <div class="summary-item">
+          <span class="label">Status</span>
+          <span class="value">Completed</span>
+        </div>
+
+        <div class="summary-item">
+          <span class="label">Transaction ID</span>
+          <span class="value">{{transactionId}}</span>
+        </div>
+
+        <div class="summary-item">
+          <span class="label">Amount Paid</span>
+          <span class="value">₹{{totalAmount() | number}}</span>
+        </div>
+
+        <div class="summary-item">
+          <span class="label">Available Credit</span>
+          <span class="value">₹{{updatedAvailableCredit() | number}}</span>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button 
+          *ngIf="!successMessage()"
+          class="btn btn-secondary" 
+          (click)="previousStep()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Change Payment Method
+        </button>
+        <button
+          *ngIf="!successMessage()"
+          class="btn btn-primary" 
+          (click)="confirmPayment()">
+          Confirm & Pay
+        </button>
+        <button
+          *ngIf="successMessage()"
+          class="btn btn-primary"
+          (click)="navigateBack()">
+          Back to Home
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

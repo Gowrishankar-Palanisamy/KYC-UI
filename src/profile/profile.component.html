@@ -1,0 +1,49 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <button class="btn-back" (click)="navigateBack()">← Back to Home</button>
+    <h1>My Profile</h1>
+  </div>
+
+  <div class="profile-content">
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
+
+      <div class="profile-info">
+        <div class="info-group">
+          <label>Full Name</label>
+          <p>{{user().name}}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Email</label>
+          <p>{{user().email}}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Phone Number</label>
+          <p>{{user().phone}}</p>
+        </div>
+
+        <div class="info-group">
+          <label>PAN Number</label>
+          <p>{{user().panNumber}}</p>
+        </div>
+
+        <div class="info-group">
+          <label>Member Since</label>
+          <p>{{user().memberSince}}</p>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button class="btn-edit">Edit Profile</button>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</div>

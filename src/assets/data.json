@@ -1,0 +1,147 @@
+{
+  "interestPayment": {
+    "principal": 20000,
+    "rate": 2.5,
+    "interestDue": 500,
+    "dueDate": "2024-02-15",
+    "paymentMethods": [
+      {
+        "id": "upi",
+        "name": "UPI",
+        "icon": "upi"
+      },
+      {
+        "id": "card",
+        "name": "Debit/Credit Card",
+        "icon": "card"
+      },
+      {
+        "id": "netbanking",
+        "name": "Net Banking",
+        "icon": "bank"
+      }
+    ]
+  },
+  "bankAccounts": [
+    {
+      "id": 1,
+      "name": "HDFC Bank",
+      "accountNumber": "1234 5678 9012",
+      "ifsc": "HDFC0001234"
+    },
+    {
+      "id": 2,
+      "name": "ICICI Bank",
+      "accountNumber": "9876 5432 1098",
+      "ifsc": "ICIC0009876"
+    },
+    {
+      "id": 3,
+      "name": "State Bank of India",
+      "accountNumber": "5555 6666 7777",
+      "ifsc": "SBIN0005555"
+    }
+  ],
+  "creditDetails": {
+    "totalCredit": 20000,
+    "usedCredit": 5000,
+    "availableCredit": 15000,
+    "creditUsagePercentage": 25
+  },
+  "rechargeServices": [
+    {
+      "id": "mobile",
+      "name": "Mobile Recharge",
+      "icon": "mobile"
+    },
+    {
+      "id": "fastag",
+      "name": "FasTag",
+      "icon": "car"
+    },
+    {
+      "id": "electricity",
+      "name": "Electricity",
+      "icon": "bolt"
+    },
+    {
+      "id": "postpaid",
+      "name": "Mobile Postpaid",
+      "icon": "phone"
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "icon": "droplet"
+    },
+    {
+      "id": "cylinder",
+      "name": "Cylinder",
+      "icon": "gas"
+    },
+    {
+      "id": "subscription",
+      "name": "Subscription",
+      "icon": "tv"
+    },
+    {
+      "id": "rental",
+      "name": "Rental",
+      "icon": "home"
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "date": "2024-01-28",
+      "description": "Interest Payment",
+      "type": "debit",
+      "amount": 500,
+      "balance": 19500
+    },
+    {
+      "id": 2,
+      "date": "2024-01-25",
+      "description": "Mobile Recharge",
+      "type": "debit",
+      "amount": 299,
+      "balance": 19201
+    },
+    {
+      "id": 3,
+      "date": "2024-01-20",
+      "description": "Electricity Bill Payment",
+      "type": "debit",
+      "amount": 1500,
+      "balance": 17701
+    },
+    {
+      "id": 4,
+      "date": "2024-01-15",
+      "description": "Credit Limit Added",
+      "type": "credit",
+      "amount": 5000,
+      "balance": 22201
+    },
+    {
+      "id": 5,
+      "date": "2024-01-10",
+      "description": "Withdrawal to HDFC Bank",
+      "type": "debit",
+      "amount": 3000,
+      "balance": 17201
+    },
+    {
+      "id": 6,
+      "date": "2024-01-05",
+      "description": "FasTag Recharge",
+      "type": "debit",
+      "amount": 500,
+      "balance": 14701
+    }
+  ],
+  "withdrawalSettings": {
+    "minAmount": 100,
+    "processingDays": "1-2 business days"
+  }
+}

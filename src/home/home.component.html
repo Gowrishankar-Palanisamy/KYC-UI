@@ -1,0 +1,235 @@
+<div class="home-container">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <button class="menu-toggle" (click)="toggleSidebar()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <h1 class="logo">KYC Bank</h1>
+    </div>
+
+    <div class="navbar-center">
+      <div class="search-box">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input type="text" placeholder="Search..." [(ngModel)]="searchQuery" />
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <button class="nav-btn" (click)="navigateToContactUs()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Contact Us</span>
+      </button>
+      <button class="nav-btn" (click)="navigateToProfile()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Profile</span>
+      </button>
+      <button class="nav-btn login-btn" (click)="logout()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.collapsed]="sidebarCollapsed">
+    <ul class="sidebar-menu">
+      <li class="menu-item active" (click)="setActiveMenu('dashboard')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </li>
+      <li class="menu-item" (click)="navigateToDeposit()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23"></line>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+        <span>Deposit</span>
+      </li>
+      <li class="menu-item" (click)="navigateToWithdraw()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+          <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+          <line x1="18" y1="12" x2="12" y2="12"/>
+          <line x1="12" y1="9" x2="12" y2="15"/>
+        </svg>
+        <span>Withdraw</span>
+      </li>
+      <li class="menu-item" (click)="navigateToAccountStatement()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>Account Statement</span>
+      </li>
+      <li class="menu-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 1v6m0 6v6"></path>
+          <path d="m4.93 4.93 4.24 4.24m5.66 5.66 4.24 4.24"></path>
+          <path d="M1 12h6m6 0h6"></path>
+          <path d="m4.93 19.07 4.24-4.24m5.66-5.66 4.24-4.24"></path>
+        </svg>
+        <span>Settings</span>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" [class.sidebar-collapsed]="sidebarCollapsed">
+    <div class="dashboard">
+      <h2>Dashboard</h2>
+      <p class="subtitle">Welcome back! Here's your account overview.</p>
+
+      <!-- Credit Limit & Card Details Section -->
+      <div class="info-section">
+        <!-- Credit Limit Card -->
+        <div class="info-card credit-limit-card">
+          <div class="info-header">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+            <h3>Credit Limit</h3>
+          </div>
+          <div class="info-content">
+            <div class="amount">₹{{user().creditLimit| number}}</div>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="creditUsagePercentage()"></div>
+            </div>
+            <div class="info-details">
+              <span>Available: ₹{{user().availableCredit | number}}</span>
+              <span>Used: ₹{{user().usedCredit | number}}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Recharge & Bills Section -->
+      <div class="recharge-section">
+        <h3 class="section-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          Recharge & Bills
+        </h3>
+        
+        <div class="recharge-grid">
+          <!-- Mobile Recharge -->
+          <div class="recharge-item" (click)="handleRecharge('mobile')">
+            <div class="recharge-icon mobile">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </div>
+            <span class="recharge-label">Mobile Recharge</span>
+          </div>
+
+          <!-- FasTag -->
+          <div class="recharge-item" (click)="handleRecharge('fastag')">
+            <div class="recharge-icon fastag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                <path d="M6 1v4M10 1v4M14 1v4"/>
+              </svg>
+            </div>
+            <span class="recharge-label">FasTag</span>
+          </div>
+
+          <!-- Electricity -->
+          <div class="recharge-item" (click)="handleRecharge('electricity')">
+            <div class="recharge-icon electricity">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <span class="recharge-label">Electricity</span>
+          </div>
+
+          <!-- Mobile Postpaid -->
+          <div class="recharge-item" (click)="handleRecharge('postpaid')">
+            <div class="recharge-icon postpaid">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <path d="M12 18h.01"/>
+                <path d="M8 6h8M8 10h8"/>
+              </svg>
+            </div>
+            <span class="recharge-label">Mobile Postpaid</span>
+          </div>
+
+          <!-- Water -->
+          <div class="recharge-item" (click)="handleRecharge('water')">
+            <div class="recharge-icon water">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <span class="recharge-label">Water</span>
+          </div>
+
+          <!-- Cylinder -->
+          <div class="recharge-item" (click)="handleRecharge('cylinder')">
+            <div class="recharge-icon cylinder">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 3h8v2H8zM8 19h8v2H8z"/>
+                <rect x="7" y="5" width="10" height="14" rx="1"/>
+                <path d="M9 9h6M9 12h6M9 15h6"/>
+              </svg>
+            </div>
+            <span class="recharge-label">Gas Cylinder</span>
+          </div>
+
+          <!-- Subscription -->
+          <div class="recharge-item" (click)="handleRecharge('subscription')">
+            <div class="recharge-icon subscription">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+            </div>
+            <span class="recharge-label">Subscription</span>
+          </div>
+
+          <!-- Rental -->
+          <div class="recharge-item" (click)="handleRecharge('rental')">
+            <div class="recharge-icon rental">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <span class="recharge-label">Rental</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
